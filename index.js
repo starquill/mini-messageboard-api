@@ -25,6 +25,26 @@ app.get('/messages',(req,res)=>{
     res.json(messages);
 })
 
+app.post('/new',(req,res)=>{
+    console.log('Received data:', req.body);
+    const userMessage=req.body.user;
+    const textMessage=req.body.text;
+
+    const newMessage={
+        user:userMessage,
+        text:textMessage,
+        date:new date()
+    }
+
+    messages.push(messages)
+
+    res.json({
+        status:'success',
+        message:'New message added',
+        data:newMessage
+    })
+})
+
 app.listen(port,()=>{
     console.log(`server running at http://localhost:${port}`)
 })
