@@ -33,10 +33,10 @@ app.post('/new',(req,res)=>{
     const newMessage={
         user:userMessage,
         text:textMessage,
-        date:new date()
+        date:new Date()
     }
 
-    messages.push(messages)
+    messages.push(newMessage)
 
     res.json({
         status:'success',
